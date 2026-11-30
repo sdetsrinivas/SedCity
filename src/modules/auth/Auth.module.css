@@ -14,9 +14,6 @@
 .pwWrap { position: relative; }
 .pwWrap .input { padding-right: 44px; }
 .pwToggle { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 8px; color: var(--c-muted); cursor: pointer; }
-.captchaRow { display: flex; align-items: center; gap: 10px; }
-.captcha { border: 1px solid var(--c-border); border-radius: var(--radius); }
-.captchaInput { max-width: 190px; margin-top: 8px; }
 .submit { margin-top: 18px; }
 .linksRow { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 0.9rem; }
 .otpInput { font-size: 1.4rem; letter-spacing: 0.4em; text-align: center; max-width: 240px; }

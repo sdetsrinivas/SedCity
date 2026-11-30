@@ -1,17 +1,15 @@
 "use client";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useT } from "@/i18n/client";
 import { useToast } from "@/components/ui/Toast";
 import { Icon } from "@/components/ui/Icon";
 import { checkCredentials, sendOtp, verifyOtp, type UserRecord } from "@/mock/endpoints/auth";
-import { encodeToken, newChallenge, verifyCaptcha, type Challenge } from "@/lib/captcha";
 import { maskMobile } from "@/lib/mask";
 import { pushSms } from "@/lib/sms";
 import { setSession, type Role } from "@/lib/session";
 import { recordSignIn } from "@/lib/signIns";
-import { Captcha } from "./Captcha";
 import s from "./Auth.module.css";
 
 type SafeUser = Omit<UserRecord, "password">;
@@ -25,8 +23,6 @@ export function LoginForm({ next }: { next?: string }) {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [showPw, setShowPw] = useState(false);
-  const [answer, setAnswer] = useState("");
-  const [challenge, setChallenge] = useState<Challenge | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [otpUser, setOtpUser] = useState<SafeUser | null>(null);
@@ -34,12 +30,8 @@ export function LoginForm({ next }: { next?: string }) {
   const keepRef = useRef<HTMLInputElement>(null);
   const keepSignedIn = useRef(true);
 
-  const refreshCaptcha = useCallback(() => { setChallenge(newChallenge()); setAnswer(""); }, []);
-  useEffect(() => { refreshCaptcha(); }, [refreshCaptcha]);
-  const token = challenge ? encodeToken(challenge) : "";
-
-  // BTN-06: Sign in stays disabled until username, a 6+ char password and a captcha answer are present.
-  const canSubmit = username.trim().length > 0 && password.length >= 6 && answer.trim().length > 0 && !busy;
+  // BTN-06: Sign in stays disabled until a username and a 6+ char password are present.
+  const canSubmit = username.trim().length > 0 && password.length >= 6 && !busy;
 
   const deliverOtp = async (user: SafeUser) => {
     const { otp: code, mobile } = await sendOtp(user.username);
@@ -52,18 +44,11 @@ export function LoginForm({ next }: { next?: string }) {
     e.preventDefault();
     if (!canSubmit) return;
     setError(null);
-    const formToken = new FormData(e.currentTarget).get("captcha_token") as string;
-    if (!verifyCaptcha(formToken, answer)) {
-      setError(t("login.errCaptcha"));
-      refreshCaptcha();
-      return;
-    }
     setBusy(true);
     try {
       const res = await checkCredentials(username, password, role);
       if (!res.ok) {
         setError(res.reason === "role" ? t("login.errRole") : t("login.errInvalid"));
-        refreshCaptcha();
         return;
       }
       // CHK-01: read the live .checked property — the `checked` attribute never changes after SSR.
@@ -113,7 +98,7 @@ export function LoginForm({ next }: { next?: string }) {
         <div className={s.linksRow}>
           <button type="button" className="link-btn" disabled={busy} onClick={() => deliverOtp(otpUser)}>{t("login.otpResend")}</button>
           <Link href="/messages" target="_blank">{t("nav.messages")}</Link>
-          <button type="button" className="link-btn" onClick={() => { setOtpUser(null); setOtp(""); setPassword(""); refreshCaptcha(); }}>{t("login.otpBack")}</button>
+          <button type="button" className="link-btn" onClick={() => { setOtpUser(null); setOtp(""); setPassword(""); }}>{t("login.otpBack")}</button>
         </div>
       </form>
     );
@@ -144,13 +129,6 @@ export function LoginForm({ next }: { next?: string }) {
             <Icon name={showPw ? "eyeOff" : "eye"} size={18} />
           </button>
         </div>
-      </div>
-      <div className="field">
-        <span className="label" id="captcha-label">{t("login.captcha")}</span>
-        <Captcha challenge={challenge} token={token} onRefresh={refreshCaptcha} />
-        <label htmlFor="captcha-answer" className="sr-only">{t("login.captchaAnswer")}</label>
-        <input id="captcha-answer" name="captcha" className={`input ${s.captchaInput}`} inputMode="numeric" placeholder={t("login.captchaAnswer")} aria-describedby="captcha-label"
-          value={answer} onChange={(e) => setAnswer(e.target.value.replace(/[^\d-]/g, ""))} />
       </div>
       {/* CHK-01: uncontrolled native checkbox; SSR renders the `checked` attribute and it never changes afterwards. */}
       <label className="check" htmlFor="keep-signed-in">

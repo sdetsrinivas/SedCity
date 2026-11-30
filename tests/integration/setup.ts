@@ -10,7 +10,7 @@ vi.mock("next/navigation", () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-// jsdom has no canvas implementation; the CAPTCHA simply skips drawing.
+// jsdom has no canvas implementation; canvas components simply skip drawing.
 HTMLCanvasElement.prototype.getContext = (() => null) as unknown as typeof HTMLCanvasElement.prototype.getContext;
 
 beforeEach(() => {
