@@ -51,7 +51,7 @@ Already registered: search debounce/suggest, `STREAM_ANNOUNCEMENTS`, `HYDRATE_HO
 
 ## Seeded accounts (README only, never on the site)
 
-`meena.r` / `Astheen@123` (citizen) · `arul.k` / `Arul@2026` (citizen) · `officer.selvi` / `Officer@123` (officer). Test-only delay/failure overrides: cookie `amc_mock` (see README). CAPTCHA bypass (guide only): decode the hidden `captcha_token` (base64 JSON `{a,b,op,ts}`).
+`meena.r` / `Astheen@123` (citizen) · `arul.k` / `Arul@2026` (citizen) · `officer.selvi` / `Officer@123` (officer). Test-only delay/failure overrides: cookie `amc_mock` (see README).
 
 # Trap map
 
@@ -59,7 +59,7 @@ Approved plan for the Astheenapuram Citizen Services Portal: a realistic municip
 
 Difficulty: E easy · M medium · H hard (target mix ≈30/40/30). Status: ✅ live · ⏳ planned.
 
-**131 traps · 131 live · 0 planned.** Difficulty mix: E 39 / M 51 / H 41.
+**130 traps · 130 live · 0 planned.** Difficulty mix: E 39 / M 51 / H 40. (OTH-14, the login CAPTCHA, was removed.)
 
 
 ## Checkbox (CHK)
@@ -244,7 +244,6 @@ Difficulty: E easy · M medium · H hard (target mix ≈30/40/30). Status: ✅ l
 | OTH-11 | Keyboard shortcuts | global: / and Alt+L | M | ✅ |
 | OTH-12 | Text split across spans / &nbsp; | `/services/water/pay: amount due` | M | ✅ |
 | OTH-13 | Duplicate ids on one page | `/certificates/trade-license` | H | ✅ |
-| OTH-14 | Canvas math CAPTCHA | `/login` | H | ✅ |
 | OTH-15 | Canvas chart | `/dashboard` | H | ✅ |
 | OTH-16 | SVG chart | `/dashboard` | E | ✅ |
 | OTH-17 | Auto-rotating carousel | `/` | M | ✅ |

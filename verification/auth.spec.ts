@@ -1,4 +1,4 @@
-import { test, expect, fillLogin, solveCaptcha, USERS } from "./fixtures";
+import { test, expect, fillLogin, USERS } from "./fixtures";
 
 test.describe("Login", () => {
   test("[TXT-01] username is a plain labelled input", async ({ page }) => {
@@ -15,26 +15,9 @@ test.describe("Login", () => {
     await expect(btn).toBeDisabled();
     await page.getByLabel("Username").fill("meena.r");
     await page.getByLabel("Password", { exact: true }).fill("12345");
-    await page.getByPlaceholder("Answer").fill("9");
     await expect(btn).toBeDisabled();
     await page.getByLabel("Password", { exact: true }).fill("123456");
     await expect(btn).toBeEnabled();
-  });
-
-  test("[OTH-14] canvas CAPTCHA: no text in DOM, wrong answer regenerates, token bypass works", async ({ page }) => {
-    await page.goto("/login");
-    await expect(page.locator("canvas[aria-label='Arithmetic security question']")).toBeVisible();
-    await expect(page.locator("body")).not.toContainText("= ?");
-    await page.getByLabel("Username").fill(USERS.meena.username);
-    await page.getByLabel("Password", { exact: true }).fill(USERS.meena.password);
-    const tokenBefore = await page.locator("input[name=captcha_token]").inputValue();
-    await page.getByPlaceholder("Answer").fill(String((await solveCaptcha(page)) + 1));
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
-    await expect(page.getByRole("main").getByRole("alert")).toContainText("security check answer is incorrect");
-    await expect(page.locator("input[name=captcha_token]")).not.toHaveValue(tokenBefore);
-    await page.getByPlaceholder("Answer").fill(String(await solveCaptcha(page)));
-    await page.getByRole("button", { name: "Sign in", exact: true }).click();
-    await expect(page.getByRole("heading", { name: "Verify it's you" })).toBeVisible();
   });
 
   test("[CHK-01] SSR checked attribute never changes; property decides session storage", async ({ page, request }) => {

@@ -4,7 +4,7 @@ Update this file in every PR that changes status (the PR template of this projec
 
 ## Where we are
 
-**All 131 traps are live** once the module 12 part B PR merges: phases (a), (b) and (c) are done (modules 1–12; the satisfaction survey `/help/survey` with FRM-02 and FRM-03 is in review). Next is phase (d): the trap guide. 628 unit/integration tests and 190 Playwright verification checks pass.
+**All 130 traps are live** once the module 12 part B PR merges: phases (a), (b) and (c) are done (modules 1–12; the satisfaction survey `/help/survey` with FRM-02 and FRM-03 is in review). Next is phase (d): the trap guide. 622 unit/integration tests and 189 Playwright verification checks pass.
 
 | PR | What | State |
 |---|---|---|
@@ -29,7 +29,7 @@ Update this file in every PR that changes status (the PR template of this projec
 | #21 | Module 12 part A: Help centre `/help` (7 traps) | merged |
 | (this PR) | Module 12 part B: satisfaction survey `/help/survey` (2 traps); finishes module 12 and phase (c) | open |
 
-Live traps (131): CHK-01 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 · RAD-01 RAD-02 RAD-03 RAD-04 · TXT-01 TXT-02 TXT-03 TXT-04 TXT-05 TXT-06 TXT-07 TXT-08 TXT-09 TXT-10 TXT-11 TXT-12 TXT-13 TXT-14 · DRP-01 DRP-02 DRP-03 DRP-04 DRP-05 DRP-06 DRP-07 DRP-08 · BTN-01 BTN-02 BTN-03 BTN-04 BTN-05 BTN-06 BTN-07 BTN-08 BTN-09 BTN-10 · DLG-01 DLG-02 DLG-03 DLG-04 DLG-05 DLG-06 DLG-07 DLG-08 DLG-09 DLG-10 DLG-11 DLG-12 DLG-13 DLG-14 DLG-15 DLG-16 DLG-17 DLG-18 DLG-19 · FRM-01 FRM-02 FRM-03 FRM-04 · SHD-01 SHD-02 SHD-03 SHD-04 · HYD-01 HYD-02 HYD-03 HYD-04 · DYN-01 DYN-02 DYN-03 DYN-04 DYN-05 DYN-06 DYN-07 DYN-08 DYN-09 · TBL-01 TBL-02 TBL-03 TBL-04 TBL-05 TBL-06 TBL-07 TBL-08 · DAT-01 DAT-02 DAT-03 DAT-04 DAT-05 DAT-06 · FIL-01 FIL-02 FIL-03 FIL-04 FIL-05 FIL-06 · OTH-01 OTH-02 OTH-03 OTH-04 OTH-05 OTH-06 OTH-07 OTH-08 OTH-09 OTH-10 OTH-11 OTH-12 OTH-13 OTH-14 OTH-15 OTH-16 OTH-17 OTH-18 OTH-19 OTH-20 OTH-21 OTH-22 OTH-23 OTH-24 OTH-25 OTH-26.
+Live traps (130): CHK-01 CHK-02 CHK-03 CHK-04 CHK-05 CHK-06 CHK-07 CHK-08 CHK-09 · RAD-01 RAD-02 RAD-03 RAD-04 · TXT-01 TXT-02 TXT-03 TXT-04 TXT-05 TXT-06 TXT-07 TXT-08 TXT-09 TXT-10 TXT-11 TXT-12 TXT-13 TXT-14 · DRP-01 DRP-02 DRP-03 DRP-04 DRP-05 DRP-06 DRP-07 DRP-08 · BTN-01 BTN-02 BTN-03 BTN-04 BTN-05 BTN-06 BTN-07 BTN-08 BTN-09 BTN-10 · DLG-01 DLG-02 DLG-03 DLG-04 DLG-05 DLG-06 DLG-07 DLG-08 DLG-09 DLG-10 DLG-11 DLG-12 DLG-13 DLG-14 DLG-15 DLG-16 DLG-17 DLG-18 DLG-19 · FRM-01 FRM-02 FRM-03 FRM-04 · SHD-01 SHD-02 SHD-03 SHD-04 · HYD-01 HYD-02 HYD-03 HYD-04 · DYN-01 DYN-02 DYN-03 DYN-04 DYN-05 DYN-06 DYN-07 DYN-08 DYN-09 · TBL-01 TBL-02 TBL-03 TBL-04 TBL-05 TBL-06 TBL-07 TBL-08 · DAT-01 DAT-02 DAT-03 DAT-04 DAT-05 DAT-06 · FIL-01 FIL-02 FIL-03 FIL-04 FIL-05 FIL-06 · OTH-01 OTH-02 OTH-03 OTH-04 OTH-05 OTH-06 OTH-07 OTH-08 OTH-09 OTH-10 OTH-11 OTH-12 OTH-13 OTH-15 OTH-16 OTH-17 OTH-18 OTH-19 OTH-20 OTH-21 OTH-22 OTH-23 OTH-24 OTH-25 OTH-26.
 
 ## Next up
 
